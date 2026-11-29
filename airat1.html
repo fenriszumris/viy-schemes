@@ -55,7 +55,7 @@ function build(){
   E('ST --> IN', c5);
   E('ST --> GA', c6);
   E('ST --> RT', c7);
-  L.push(hub('W','Белая стена, вход в город<br/><small>script_4_airat_in_wall, 1-133</small>','hhn',[]));
+  L.push(hub('W','Белая стена, вход в город<br/><small>script_4_airat_in_wall, 1-133</small>','hhn',[[C_MAD,'−1…0'],[C_DEV,'0…+2']]));
   if(EXP.has('W')){
     L.push('W0["<div style=\'width:280px;white-space:normal\'>Героиня идёт вверх через Белую стену в Айрат (1)</div>"]:::sc');
     E('W --> W0', c1);
@@ -88,7 +88,7 @@ function build(){
     E('WN --> WA', c1);
     E('WA --> DEATH', c1);
     E('W1 --> W2a["<div style=\'width:290px;white-space:normal\'>'+mk('Если Луиза рядом (77):',null,null)+'</div>"]:::hhn', c1); E('W2a --> WD', c1);
-    E('WD --> WC1["<div style=\'width:290px;white-space:normal\'>'+mk('Выбор: «Тут миленько.» (103)',[[C_MOO,1]],[[C_MAD,1]])+'</div>"]:::hhn', c1); E('WC1 --> WR1', c1); E('WR1 --> WJ', c1);
+    E('WD --> WC1["<div style=\'width:290px;white-space:normal\'>'+mk('Выбор: «Тут миленько.» (103)',[[C_DEV,1]],[[C_MAD,1]])+'</div>"]:::hhn', c1); E('WC1 --> WR1', c1); E('WR1 --> WJ', c1);
     E('WD --> WC2["<div style=\'width:290px;white-space:normal\'>'+mk('Выбор: «Скучно.» (110), без изменения статов',null,null)+'</div>"]:::hhn', c1); E('WC2 --> WR2', c1); E('WR2 --> WJ', c1);
     E('W1 --> W2b["<div style=\'width:290px;white-space:normal\'>'+mk('Если Луизы нет:',null,null)+'</div>"]:::hhn', c1); E('W2b --> WS', c1);
     E('WJ --> W3a["<div style=\'width:290px;white-space:normal\'>'+mk('Если героиня согласилась «Идёт» уйти у ворот (93):',null,null)+'</div>"]:::hhn', c1); E('W3a --> WB', c1);
@@ -283,7 +283,7 @@ render();
 <p><b>Как иду:</b> вхожу в Айрат с Луизой днём; «Ну, тогда нам стоит расстаться» не выбираю, иду вверх к церкви; в церкви встречаю девушку, «Да, конечно» (берёт 5 золотых).</p>
 <p class="muted">Настроение Луизы (dev.mood) — стат этой страницы, цвет зелёный выбран мной. Числа взяты из script_4_airat.rpy (440, 445).</p>
 </div>
-<div class="card"><h2>Итог по сцене</h2><table class="sumt"><tr><th>Стат</th><th>Диапазон по всем путям схемы (мин. и макс.)</th><th>Типичный путь (суждение)</th></tr><tr><td>Безумие</td><td>не меняется (0)</td><td><b>0</b></td></tr><tr><td>Логика</td><td>не меняется (0)</td><td><b>0</b></td></tr><tr><td>Кровь</td><td>не меняется (0)</td><td><b>0</b></td></tr><tr><td>Настроение</td><td>не меняется (0)</td><td><b>0</b></td></tr><tr><td>Настроение Луизы</td><td>от <span style='background:rgb(220,252,231);color:rgb(22,163,74);font-weight:700;border-radius:5px;padding:0 3px'>▼−1</span> до <span style='background:rgb(220,252,231);color:rgb(22,163,74);font-weight:700;border-radius:5px;padding:0 3px'>▲+1</span></td><td><span style='background:rgb(220,252,231);color:rgb(22,163,74);font-weight:700;border-radius:5px;padding:0 3px'>▲+1</span></td></tr></table><p class="muted">Диапазон: сумма минимумов и максимумов по блокам страницы на каждом пути схемы, условия «Если...» не учитываются. Типичный путь описан выше.</p></div>
+<div class="card"><h2>Итог по сцене</h2><table class="sumt"><tr><th>Стат</th><th>Диапазон по всем путям схемы (мин. и макс.)</th><th>Типичный путь (суждение)</th></tr><tr><td>Безумие</td><td>от <span style='background:rgb(237,231,251);color:rgb(112,72,232);font-weight:700;border-radius:5px;padding:0 3px'>▼−1</span> до 0</td><td><b>0</b></td></tr><tr><td>Логика</td><td>не меняется (0)</td><td><b>0</b></td></tr><tr><td>Кровь</td><td>не меняется (0)</td><td><b>0</b></td></tr><tr><td>Настроение</td><td>не меняется (0)</td><td><b>0</b></td></tr><tr><td>Настроение Луизы</td><td>от <span style='background:rgb(220,252,231);color:rgb(22,163,74);font-weight:700;border-radius:5px;padding:0 3px'>▼−1</span> до <span style='background:rgb(220,252,231);color:rgb(22,163,74);font-weight:700;border-radius:5px;padding:0 3px'>▲+2</span></td><td><span style='background:rgb(220,252,231);color:rgb(22,163,74);font-weight:700;border-radius:5px;padding:0 3px'>▲+1</span></td></tr></table><p class="muted">Диапазон: сумма минимумов и максимумов по блокам страницы на каждом пути схемы, условия «Если...» не учитываются. Типичный путь описан выше.</p></div>
 
 <div class="card">
 <h2>Схема</h2>
