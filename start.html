@@ -52,7 +52,7 @@ function build(){
   L.push(hub('H1','Хаб 1. Стартовое меню<br/>start_menu','h1',[[C_MAD,'0…+1'],[C_LOG,'0…+1']]));
   L.push(hub('H3','Хаб 3. Рука и корни<br/>c1_hand → zeml','h3',[[C_MAD,'−1…+4'],[C_LOG,'0…+2'],[C_BLD,'0…+1']]));
   L.push('A0["<b>Сцена 0. Выбор сложности</b> (hard)<br/>обучение, вопрос про HARDMODE<br/>статов нет"]:::ext');
-  L.push('A1["<b>Сцена 1. Меню разработчика</b> (start3)<br/>razr = 1 жёстко: меню видит каждый игрок<br/>«Игра» → tash_game (мини-игра, вне схемы)<br/><span style=\'background:rgb(253,240,221);border:1.4px solid rgb(217,119,6);color:rgb(217,119,6);border-radius:8px;padding:0 6px;font-size:13px;font-weight:700;white-space:nowrap\'>⏱ время +1 (вход в меню переходов, 44)</span>"]:::ext');
+  L.push('A1["<b>Сцена 1. Меню разработчика</b> (start3)<br/>Только SDK с включённой разработкой<br/>«Игра» → tash_game (мини-игра, вне схемы)<br/><span style=\'background:rgb(253,240,221);border:1.4px solid rgb(217,119,6);color:rgb(217,119,6);border-radius:8px;padding:0 6px;font-size:13px;font-weight:700;white-space:nowrap\'>⏱ время +1 (вход в меню переходов, 44)</span>"]:::ext');
   L.push('ST["<b>Экран стрелок</b><br/>conv_0 / conv_1 → call_screen_strel()"]:::term');
   L.push('PM["prop_memory / prop_memory2 (script_memory:230, 245)<br/>вызывающий не найден в проверенном наборе файлов"]:::ext');
   L.push('L2["<b>Разговор с Лессом</b><br/>прямой вход (conv_2), минуя гляделки"]:::lm');
@@ -60,7 +60,7 @@ function build(){
   L.push('D2["BAD END<br/>«Подкормка...»<br/>zeml_nothing"]:::die');
   L.push('D3["BAD END<br/>«Слишком много крови...»<br/>sm_blood (hand:415-420)"]:::die');
   L.push('INS["<b>Кликабельные осмотры экрана стрелок</b> (стартовая локация)<br/>спальники · табличка · отпечаток · кремень · 5 луп-направлений<br/><span style=\'background:rgb(252,228,245);color:rgb(188,24,136);font-weight:700;border-radius:5px;padding:0 3px\'>▲+1</span> <span style=\'background:rgb(243,235,255);color:rgb(112,72,232);font-weight:700;border-radius:5px;padding:0 3px\'>▼−2</span> (ветка «korn») — список ниже"]:::term');
-  E('A0 --> A1', cG);
+  E('A0 -->|SDK| A1', cG); E('A0 -->|Релиз| WK', cG);
   L.push('WK["<b>Пробуждение</b> (start3, 62-78)<br/>«Темнота. Ни звука, ни шороха» - героиня открывает глаза, место «Место пробуждения»<br/><span style=\'background:rgb(253,240,221);border:1.4px solid rgb(217,119,6);color:rgb(217,119,6);border-radius:8px;padding:0 6px;font-size:13px;font-weight:700;white-space:nowrap\'>⏱ время +1 (пробуждение, 74)</span><br/><span style=\'background:rgb(253,240,221);border:1.4px solid rgb(217,119,6);color:rgb(217,119,6);border-radius:8px;padding:0 6px;font-size:13px;font-weight:700;white-space:nowrap\'>⏱ время = 0 (сброс, 75)</span>"]:::ext');
   E('A1 --> WK', cG);
   E('WK --> H1', cG);
@@ -235,7 +235,7 @@ if(o){ o.removeAttribute('data-processed'); mermaid.run({nodes:[o]}); }
 <div class="hub"><h3>Сцены 0–1. Вход (hard, start3)</h3>
 <ul>
 <li><code>hard</code> (script.rpy:848): обучение и вопрос про HARDMODE (без отката, автосохранений и истории). На 7-й отказ включается принудительно. Статов нет.</li>
-<li><code>start3</code> (begin:6): меню разработчика. <code>razr = 1</code> стоит жёстко, поэтому меню видит каждый игрок. «Игра» → tash_game (мини-игра, вне схемы), «Обучение» → назад в начало, «Без разработчика» / «Все, кроме Лесса.» → стартовое меню, «С.» → меню локаций (экран стрелок).</li>
+<li><code>start3</code> (begin:6): меню разработчика. Доступно при config.developer без config.script_version. В релизе сразу идёт пробуждение. «Игра» → tash_game (мини-игра, вне схемы), «Обучение» → назад в начало, «Без разработчика» / «Все, кроме Лесса.» → стартовое меню, «С.» → меню локаций (экран стрелок).</li>
 </ul></div>
 <div class="hub"><h3>Хаб 1. Стартовое меню (start_menu, begin:152)</h3>
 <ul>
@@ -284,7 +284,8 @@ STREL["<b>Экран переходов</b> (strel)<br/>conv_0 / conv_1"]:::dev
 LESS["<b>Разговор с Лессом</b><br/>прямой вход conv_2 или через стрелки"]:::less
 BAD["<b>BAD END «Подкормка...»</b><br/>"]:::death
 BADS["<b>BAD END «Вспомнить все...»</b><br/>"]:::death
-S0 --> S1
+S0 -->|SDK| S1
+S0 -->|Релиз| H1
 S1 -- "«Обучение» → назад в начало" --> S0
 S1 -- "«Игра»" --> TASH
 S1 --> H1
