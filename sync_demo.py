@@ -71,7 +71,9 @@ for fn,v in files.items():
         for sign,num in re.findall(r'sanity\.moral\s*([+-])=\s*(\d+)',t):delta.append(('moral',int(sign+num)))
         for key,num in delta:totals[key,num>0]+=1
         if delta:
-            stats.append((loc,label,'change',delta,choices[-1][1] if choices else ''))
+            reason = re.search(r'sanity\.shift\([^,]+,\s*"([^"]+)"',t)
+            caption = choices[-1][1] if choices else (reason[1] if reason else '')
+            stats.append((loc,label,'change',delta,caption))
         if re.search(r'sanity\.(?:balance|moral)\b|\b(?:order_l|chaos_l)\s*\(',t) and re.search(r'\b(?:if|elif|while)\b',t):
             stats.append((loc,label,'check',[],t))
 assert set(places)==set(ends)|set(deaths)
@@ -95,7 +97,7 @@ body=card('Порядок - Хаос','''Вий начинает с 0. Импу�
 <p>При -3 и ниже открываются реакции Порядка, при +3 и выше реакции Хаоса. От -2 до +2 Вий нейтральна. Чем дальше от нуля, тем больше решений нужно для смены склонности. На границе можно вернуться обратно. Повтор с тем же непустым описанием не начисляется дважды.</p>
 <p>В <a href="snapshot.html#script_5_airat_statue_2">церкви</a> при Хаосе можно вырываться, при Порядке можно притвориться. В <a href="snapshot.html#airat_end_dev">Айрате</a> версия о подставе доступна при Порядке. Мораль и улика о лжи проверяются отдельно.</p>
 <a href="stats.html">Архив прежней системы</a>''')
-body+=card('Вариант для обсуждения','<a href="choices.html">Разбор 720 ответов Вий</a>. Здесь показаны действующие правила. Предлагаемые изменения проверены отдельно в копии демки.')
+body+=card('Начисления в демке','<a href="choices.html">728 ответов Вий</a>. В таблице можно найти сцену, посмотреть прежние и действующие значения и выгрузить выборку в CSV. За все три вопроса об убийстве и за осмотр трех предметов в комнате жреца дается по -1. За отдельный вопрос или предмет дается 0.')
 body+=(root/'routes_sample.html').read_text('utf8')
 out='<p>Число операций в тексте сценария, не очки за прохождение. Взаимоисключающие варианты показаны вместе. Повторы и доступность не моделируются. Указан ближайший внешний выбор в пределах метки, если он есть.</p>'
 for k,name in names.items():out+=f'<b>{name}</b> · повышений {totals[k,True]}, снижений {totals[k,False]}<br>'
