@@ -66,13 +66,13 @@ for fn,v in files.items():
         for key in re.findall(r'viy_unlock\("([^"]+)"',t):places[key].append((label,loc))
         if not label or label.startswith('dev_'):continue
         delta=[]
-        for stat,num in re.findall(r'\badd_(mad|logic)\(\s*([+-]?\d+)',t):
-            delta.append((stat,int(num)))
+        for num in re.findall(r'sanity\.shift\(\s*([+-]?\d+)',t):
+            delta.append(('balance',int(num)))
         for sign,num in re.findall(r'sanity\.moral\s*([+-])=\s*(\d+)',t):delta.append(('moral',int(sign+num)))
         for key,num in delta:totals[key,num>0]+=1
         if delta:
             stats.append((loc,label,'change',delta,choices[-1][1] if choices else ''))
-        if re.search(r'sanity\.(?:get_level|mad\b|logic\b|moral\b|ratio)|\b(?:logic_l|mad_l|mad_over_logic)\s*\(',t) and re.search(r'\b(?:if|elif|while)\b',t):
+        if re.search(r'sanity\.(?:balance|moral)\b|\b(?:order_l|chaos_l)\s*\(',t) and re.search(r'\b(?:if|elif|while)\b',t):
             stats.append((loc,label,'check',[],t))
 assert set(places)==set(ends)|set(deaths)
 def anchor(label):
@@ -89,30 +89,20 @@ for title,items in [('Концовки',ends),('Смерти',deaths)]:
     body+=card(f'{title} ({len(items)})',out)
 body+=card('Вне коллекции','Предварительный финал <code>doroga3</code> и недостижимый текст после перехода в начале <code>script3_gubert.rpy</code> не дают записей. <a href="paths.html">Старые маршруты по шагам</a> описывают только часть исходов.')
 page('ends.html','Концовки и смерти','Названия и подписи из Diary_text.rpy. Места открытия найдены по вызовам viy_unlock.',body)
-names={'mad':'Безумие','logic':'Логика','moral':'Мораль'}
-body=card('Правила в игре','''В начале все три значения равны нулю. Логика и безумие независимы. Уровни от 0 до 3 повышаются при достижении порогов. Мораль сравнивается напрямую.
-<p><b>Безумие</b> от −10 до 20. Пороги 3, 6, 9.<br><b>Логика</b> от −10 до 15. Пороги 2, 4, 6.</p>
-<p>В script.rpy достижение любой границы блокирует даже движение в обратную сторону. Одинаковое непустое объяснение блокирует повторное изменение той же характеристики. При проверке if sanity.logic отрицательное число тоже истинно.</p>
-<p>Уровень и соотношение дают разные ответы. При логике 4 и безумии 6 доступны оба вторых уровня, а ratio() равен 0,4. Это пример расчёта, не доказательство достижимости пары.</p>
-<a href="stats.html">Прежние оценки по сценам</a>''')
-body+=card('Что проверять перед сменой шкалы','''В церкви ответы Муриссе и жрецу зависят от разных уровней. В финале Айрата независимы логика, мораль и улика о лжи. <a href="snapshot.html#script_5_airat_statue_2">Церковь</a> · <a href="snapshot.html#airat_end_dev">Айрат</a>.
-<p><b>Идея для обсуждения, в игре пока не реализована.</b> Одна шкала с нулём в центре. За одно решение сдвигать её один раз. Улики, память и мораль хранить отдельно. Сравнить доступность ответов на реальных маршрутах до смены порогов.</p>''')
-pairs=collections.Counter()
-for v in files.values():
-    lines=v.splitlines()
-    for a,b in zip(lines,lines[1:]):
-        x,y=[re.search(r'add_(mad|logic)\(\s*([-+]?\d+)',line) if not line.strip().startswith('#') else None for line in (a,b)]
-        if x and y and x[1]!=y[1] and int(x[2])==-int(y[2]):
-            pairs[abs(int(x[2]))]+=1
-body+=card('Парные сдвиги',f'Найдено пар соседних строк с равными противоположными изменениями: {sum(pairs.values())}. Распределение по величине сдвига: '+', '.join(f'±{k} ({v})' for k,v in sorted(pairs.items()))+'. Это статический подсчёт. При прямом вычитании один такой выбор получит двойной вес.')
+names={'balance':'Порядок - Хаос','moral':'Мораль'}
+body=card('Порядок - Хаос','''Вий начинает с 0. Импульсивные поступки ведут к Хаосу (+6), осмотрительность и планирование к Порядку (-6). Мораль учитывается отдельно. За спасение котенка Вий получает +1 морали.
+<p>Лечь спать в незнакомом месте или укусить себя дает +1. Укусить сильнее дает еще +1. Осмотреться дает -1. Пойти дальше оставляет шкалу на месте.</p>
+<p>От -1 до +1 сохраняется равновесие. Пороги в обе стороны равны 2, 4 и 6. На границе можно вернуться обратно. Повтор с тем же непустым описанием не начисляется дважды.</p>
+<p>В <a href="snapshot.html#script_5_airat_statue_2">церкви</a> при +2 и выше можно вырываться, при -2 и ниже можно притвориться. В <a href="snapshot.html#airat_end_dev">Айрате</a> версия о подставе требует -4 или ниже. Мораль и улика о лжи проверяются отдельно.</p>
+<a href="stats.html">Архив прежней системы</a>''')
 out='<p>Число операций в тексте сценария, не очки за прохождение. Взаимоисключающие варианты показаны вместе. Повторы и доступность не моделируются. Указан ближайший внешний выбор в пределах метки, если он есть.</p>'
 for k,name in names.items():out+=f'<b>{name}</b> · повышений {totals[k,True]}, снижений {totals[k,False]}<br>'
 out+=tools(dict(names,change='Начисления',check='Проверки'))
 for loc,label,kind,delta,text in stats:
-    tags=[k for k in names if any(i==k for i,_ in delta) or (kind=='check' and (k in text or (k!='moral' and 'ratio' in text)))]
+    tags=[k for k in names if any(i==k for i,_ in delta) or (kind=='check' and (k in text or (k=='balance' and ('order_l' in text or 'chaos_l' in text))))]
     what=' · '.join(f'{names[k]} {v:+d}' for k,v in delta) or 'Условие'
     out+=f'<div class="row" data-kind="{kind} {" ".join(tags)}"><b>{what}</b> {esc(text)}<div class="muted">{anchor(label)} · {esc(loc)}</div></div>\n'
-page('balance.html','Логика, безумие и мораль','Изменения и условия в сценарии. Метки dev_ исключены.',body+card('Поиск по сценам',out))
+page('balance.html','Порядок - Хаос и мораль','Изменения и условия в сценарии. Метки dev_ исключены.',body+card('Поиск по сценам',out))
 out=tools({'choice':'С выбором','end':'С финалом','stats':'С характеристиками'})
 affected={r[1] for r in stats}
 finals=collections.defaultdict(list)
